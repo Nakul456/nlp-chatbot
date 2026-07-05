@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Support Chatbot - NLP Engine</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for beautiful charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- ================= LEFT PANEL: CUSTOMER SUPPORT CHAT ================= -->
+        <main class="chat-panel">
+            <header class="chat-header">
+                <div class="bot-info">
+                    <div class="avatar-container">
+                        <div class="bot-avatar">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <span class="status-indicator online"></span>
+                    </div>
+                    <div>
+                        <h1>Nova Support Assistant</h1>
+                        <p class="subtitle">NLP Natural Language Engine</p>
+                    </div>
+                </div>
+                <div class="model-badge" id="activeModelBadge">
+                    <i class="fa-solid fa-microchip"></i> ML Classifier
+                </div>
+            </header>
+
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome Message -->
+                <div class="message bot">
+                    <div class="message-content">
+                        <p>Hi there! 👋 I am Nova, an AI chatbot trained on Natural Language Processing (NLP).</p>
+                        <p>I can help answer questions about pricing, shipping, refunds, account recovery, opening hours, discounts, and our platform features. Go ahead and test me!</p>
+                    </div>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+
+            <!-- Quick Replies -->
+            <div class="quick-replies" id="quickReplies">
+                <button class="reply-chip" onclick="sendQuickReply('What are your pricing plans?')">Pricing Plans</button>
+                <button class="reply-chip" onclick="sendQuickReply('Can I get a refund?')">Refund Policy</button>
+                <button class="reply-chip" onclick="sendQuickReply('How long does shipping take?')">Shipping Times</button>
+                <button class="reply-chip" onclick="sendQuickReply('Can I speak with a real person?')">Talk to a Agent</button>
+            </div>
+
+            <!-- Chat Input Footer -->
+            <footer class="chat-input-area">
+                <form id="chatForm" onsubmit="handleChatSubmit(event)">
+                    <input type="text" id="userInput" placeholder="Ask something in natural language..." autocomplete="off" required>
+                    <button type="submit" class="send-btn" id="sendBtn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </footer>
+        </main>
+
+        <!-- ================= RIGHT PANEL: ADMIN ANALYTICS DASHBOARD ================= -->
+        <aside class="dashboard-panel">
+            <header class="dashboard-header">
+                <div class="header-title">
+                    <h2><i class="fa-solid fa-gauge-high"></i> NLP Analytics Dashboard</h2>
+                    <p>Real-time comparative performance & metrics</p>
+                </div>
+                <button class="action-btn retrain-btn" id="retrainBtn" onclick="retrainModel()">
+                    <i class="fa-solid fa-rotate"></i> Retrain Model
+                </button>
+            </header>
+
+            <!-- Metrics Cards Grid -->
+            <div class="metrics-grid">
+                <div class="card metric-card ml-card">
+                    <div class="card-header-flex">
+                        <span>ML Classifier</span>
+                        <i class="fa-solid fa-bolt ml-icon"></i>
+                    </div>
+                    <div class="metric-value" id="mlAccuracy">--%</div>
+                    <div class="metric-label">Model Accuracy</div>
+                </div>
+
+                <div class="card metric-card baseline-card">
+                    <div class="card-header-flex">
+                        <span>Rule-Based Baseline</span>
+                        <i class="fa-solid fa-font-awesome baseline-icon"></i>
+                    </div>
+                    <div class="metric-value" id="baselineAccuracy">--%</div>
+                    <div class="metric-label">Keyword Match Accuracy</div>
+                </div>
+
+                <div class="card metric-card improvement-card">
+                    <div class="card-header-flex">
+                        <span>Accuracy Boost</span>
+                        <i class="fa-solid fa-chart-line boost-icon"></i>
+                    </div>
+                    <div class="metric-value" id="accuracyBoost">+--%</div>
+                    <div class="metric-label">vs Baseline Model</div>
+                </div>
+
+                <div class="card metric-card queries-card">
+                    <div class="card-header-flex">
+                        <span>Active Session</span>
+                        <i class="fa-solid fa-message query-icon"></i>
+                    </div>
+                    <div class="metric-value" id="totalQueries">0</div>
+                    <div class="metric-label">Queries Logged</div>
+                </div>
+            </div>
+
+            <!-- Model Toggle and Settings -->
+            <div class="card settings-card">
+                <h3><i class="fa-solid fa-sliders"></i> Engine Selection</h3>
+                <p class="settings-desc">Choose which model processes user queries in the live chat widget to test performance variations.</p>
+                <div class="toggle-container">
+                    <button class="toggle-btn active" id="btnToggleML" onclick="selectEngine('ml')">
+                        <i class="fa-solid fa-microchip"></i> ML Intent Classifier
+                    </button>
+                    <button class="toggle-btn" id="btnToggleBaseline" onclick="selectEngine('baseline')">
+                        <i class="fa-solid fa-font-awesome"></i> Keyword Match Baseline
+                    </button>
+                </div>
+            </div>
+
+            <!-- Comparison Chart -->
+            <div class="card chart-card">
+                <h3><i class="fa-solid fa-chart-bar"></i> Performance Benchmark</h3>
+                <div class="chart-container">
+                    <canvas id="metricsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Conversation Logs -->
+            <div class="card logs-card">
+                <div class="logs-header">
+                    <h3><i class="fa-solid fa-receipt"></i> Real-time Log Stream</h3>
+                    <button class="text-btn" onclick="clearLogs()"><i class="fa-solid fa-trash-can"></i> Clear logs</button>
+                </div>
+                <div class="logs-container">
+                    <table class="logs-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Model</th>
+                                <th>Query</th>
+                                <th>Detected Intent</th>
+                                <th>Confidence</th>
+                                <th>Latency</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsTableBody">
+                            <tr class="empty-state">
+                                <td colspan="6">No API logs yet. Interact with the chatbot to see real-time NLP classification telemetry.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">Model retrained successfully!</div>
+
+    <script src="app.js"></script>
+</body>
+</html>

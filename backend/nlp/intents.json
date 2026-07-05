@@ -1,0 +1,188 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Hey",
+        "Good morning",
+        "Good afternoon",
+        "Is anyone there?",
+        "Howdy",
+        "Greetings",
+        "Hi there",
+        "Hello chatbot"
+      ],
+      "responses": [
+        "Hello! How can I assist you with our product today?",
+        "Hi there! Welcome to support. What can I do for you?",
+        "Greetings! How may I help you today?",
+        "Hey! Hope you are doing well. How can I help you?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "See you later",
+        "Goodbye",
+        "Talk to you later",
+        "I am leaving",
+        "Have a good day",
+        "Farewell",
+        "Exit",
+        "Stop chat"
+      ],
+      "responses": [
+        "Goodbye! Have a wonderful day!",
+        "See you later! Feel free to reach out if you need anything else.",
+        "Bye! Thank you for contacting customer support.",
+        "Have a great day! Don't hesitate to chat again if you have questions."
+      ]
+    },
+    {
+      "tag": "pricing",
+      "patterns": [
+        "How much does it cost?",
+        "What are your pricing plans?",
+        "Subscription cost",
+        "Tell me about pricing",
+        "Do you have a free trial?",
+        "Is there a monthly fee?",
+        "Price list",
+        "How much is the premium plan?",
+        "Billing options",
+        "Cost of plans"
+      ],
+      "responses": [
+        "We offer three plans: Basic ($9/mo), Pro ($29/mo), and Enterprise (custom pricing). You can find details on our Pricing page.",
+        "Our pricing starts at $9/month for the Basic plan. The Pro plan is $29/month and includes advanced NLP features. We also offer a 14-day free trial!",
+        "You can view all our subscription details and start a free trial at our pricing portal: https://example.com/pricing."
+      ]
+    },
+    {
+      "tag": "shipping",
+      "patterns": [
+        "How long does shipping take?",
+        "Track my order",
+        "When will my package arrive?",
+        "Shipping options",
+        "Do you ship internationally?",
+        "Delivery time",
+        "Where is my order?",
+        "Standard delivery estimate",
+        "Express shipping details"
+      ],
+      "responses": [
+        "Standard shipping takes 3-5 business days, while express shipping takes 1-2 business days. International orders can take 7-14 business days.",
+        "You can track your order status in your Account Dashboard under 'Orders'. We'll also email you a tracking link as soon as your package ships.",
+        "We ship worldwide! International shipping rates are calculated at checkout, and delivery typically takes about a week."
+      ]
+    },
+    {
+      "tag": "refund",
+      "patterns": [
+        "Can I get a refund?",
+        "Return policy",
+        "How to return an item?",
+        "I want my money back",
+        "Cancel order and refund",
+        "Refund status",
+        "Damaged item refund",
+        "How long do refunds take?"
+      ],
+      "responses": [
+        "We offer a 30-day money-back guarantee. If you are not satisfied, you can request a full refund within 30 days of purchase.",
+        "To start a return, please go to your 'Purchase History' page, click 'Return Item' next to your order, and print the return label.",
+        "Refunds are processed back to your original payment method within 5-7 business days once we receive the returned item."
+      ]
+    },
+    {
+      "tag": "account_help",
+      "patterns": [
+        "I cannot login",
+        "Forgot my password",
+        "How to reset password?",
+        "Account is locked",
+        "Change my email address",
+        "Create an account",
+        "Can't log into my profile",
+        "Reset login credentials"
+      ],
+      "responses": [
+        "You can reset your password by clicking 'Forgot Password' on the login page. We will send a reset link to your registered email.",
+        "If your account is locked, please wait 15 minutes or click the 'Unlock Account' link sent to your email to verify your identity.",
+        "To update your email or profile information, log in and head to Settings > Account Details."
+      ]
+    },
+    {
+      "tag": "contact_human",
+      "patterns": [
+        "Speak to a real person",
+        "Talk to a human",
+        "Customer support phone number",
+        "I want to chat with an agent",
+        "Human representative",
+        "Connect me to support team",
+        "Is there a live person?",
+        "Help desk contact"
+      ],
+      "responses": [
+        "I can connect you to a live support agent. Our agents are online Monday to Friday, 9 AM to 6 PM EST. Connecting now...",
+        "If you'd like to speak with a human agent, you can submit a support ticket at support@example.com or call us at 1-800-555-0199.",
+        "Transferring you to our support queue. A representative will be with you shortly. Average wait time: 2 minutes."
+      ]
+    },
+    {
+      "tag": "features",
+      "patterns": [
+        "What does this software do?",
+        "Key features",
+        "Product capabilities",
+        "What are the benefits?",
+        "How does it work?",
+        "Explain the dashboard features",
+        "Is there an API available?",
+        "Integrations supported"
+      ],
+      "responses": [
+        "Our platform provides automated customer support, advanced analytics dashboard, natural language intent classification, and real-time log tracking.",
+        "Key features include: NLP-driven intent recognition, multi-model evaluation (ML vs. baseline rules), interactive chat widgets, and detailed performance analytics.",
+        "Yes! We have a REST API and support integrations with Slack, Discord, and Shopify. Check our documentation for code samples."
+      ]
+    },
+    {
+      "tag": "discounts",
+      "patterns": [
+        "Do you have a coupon?",
+        "Any promo codes available?",
+        "Discount for students",
+        "Is there a sale right now?",
+        "Can I get a discount?",
+        "Special offers",
+        "Promo code for checkout"
+      ],
+      "responses": [
+        "Use code CHATBOT30 at checkout to get 30% off your first 3 months on our Pro plan!",
+        "Yes, we offer a 20% discount for students and non-profit organizations. Please email support@example.com with your credentials to apply.",
+        "Keep an eye on our newsletter for seasonal promotions and special holiday discounts!"
+      ]
+    },
+    {
+      "tag": "hours",
+      "patterns": [
+        "When are you open?",
+        "Business hours",
+        "Are you open on weekends?",
+        "Support center hours",
+        "What time do you close?",
+        "Operation hours"
+      ],
+      "responses": [
+        "Our automated assistant is available 24/7. Our live support agents are online Monday through Friday from 9 AM to 6 PM EST.",
+        "We are open for business operations from 9:00 AM to 6:00 PM EST, Monday to Friday. Our digital services run continuously."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.env
+backend/nlp/trained_model.pkl
+backend/nlp/trained_model.pkl.tmp
+check_raw_predictions.py
